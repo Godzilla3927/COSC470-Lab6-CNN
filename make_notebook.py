@@ -249,7 +249,7 @@ pd.DataFrame(results).sort_values("Accuracy", ascending=False)
 md(r"""
 ## Part 2 — Designing a new CNN
 
-The goal is **≥ 99% accuracy with ≤ 100,000 parameters**. The Large CNN gets the accuracy but uses ~420k parameters, and about 96% of them sit in one layer: the `Linear(64*7*7, 128)` classifier, which has 401,536 weights. The Medium CNN is under budget, but it is not reliably above 99%.
+The goal is **≥ 99% accuracy with ≤ 100,000 parameters**. The Large CNN comes closest on accuracy, but it uses 467,818 parameters, and 86% of them (401,536) sit in one layer: the `Linear(64*7*7, 128)` classifier. The Medium CNN is under budget, but it doesn't reach 99%.
 
 My design, **LeanCNN**, keeps the parts of the Large CNN that earn their keep and fixes the parts that don't:
 
